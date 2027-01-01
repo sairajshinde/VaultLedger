@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import axios from "axios";
-import { Landmark, ArrowRightLeft, LogOut, Sun, Moon, History, Users } from "lucide-react";
+import { ArrowRightLeft, LogOut, Sun, Moon, History, Users } from "lucide-react";
 
 const API = import.meta.env.VITE_API_URL || "/api";
 let token: string | null = null;
@@ -67,7 +67,7 @@ export function App() {
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 space-y-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center"><Landmark className="h-6 w-6" /></div>
+            <img src="/logo.png" alt="VaultLedger logo" className="h-10 w-10 rounded-xl" />
             <div><h1 className="text-xl font-bold">VaultLedger</h1><p className="text-xs text-slate-500">Atomic Peer-to-Peer Banking Ledger</p></div>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
@@ -89,7 +89,7 @@ export function App() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <header className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5"><Landmark className="h-6 w-6 text-amber-500" /><span className="font-bold text-lg">VaultLedger</span></div>
+          <div className="flex items-center gap-2.5"><img src="/logo.png" alt="VaultLedger logo" className="h-8 w-8 rounded-lg" /><span className="font-bold text-lg">VaultLedger</span></div>
           <div className="flex items-center gap-3">
             <span className="text-sm font-semibold">{user.name} ({fmt(user.balance)})</span>
             <button onClick={() => setDark((d) => !d)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700">{dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
