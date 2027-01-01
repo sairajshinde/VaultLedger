@@ -1,2 +1,38 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Warm Espresso / Coffee / Patisserie Palette
+ * Core tokens: #4F1904, #762C0A, #A75A38, #F0E8DA, #E7B97F
+ */
+@theme {
+  --color-white: #fbf7ef;
+
+  --color-slate-50: #f0e8da;
+  --color-slate-100: #eadec9;
+  --color-slate-200: #dfd0b6;
+  --color-slate-300: #e7b97f;
+  --color-slate-400: #c99768;
+  --color-slate-500: #874728;
+  --color-slate-600: #762c0a;
+  --color-slate-700: #602207;
+  --color-slate-800: #4f1904;
+  --color-slate-900: #331103;
+  --color-slate-950: #1f0a03;
+
+  --color-amber-400: #dca664;
+  --color-amber-500: #e7b97f;
+
+  --color-emerald-500: #a75a38;
+  --color-rose-500: #a75a38;
+}
+
+@layer base {
+  body {
+    background-color: #f0e8da;
+    color: #4f1904;
+  }
+  html.dark body {
+    background-color: #1f0a03;
+    color: #f0e8da;
+  }
+}
