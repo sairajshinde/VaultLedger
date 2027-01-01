@@ -114,7 +114,8 @@ async function issueSession(acc: IAccount, res: Response) {
   const refreshToken = jwt.sign({ sub: acc.id, jti }, REFRESH_SECRET, { expiresIn: "7d" });
   const expiresAt = new Date(Date.now() + 7 * 86400 * 1000);
   await RefreshTokenModel.create({ userId: acc._id, jti, tokenHash: hash(refreshToken), expiresAt });
-  res.cookie(COOKIE, refreshToken, { httpOnly: true, sameSite: "lax", secure: process.env.COOKIE_SECURE === "true", path: "/api/auth", expires: expiresAt });
+  const sameSite = (process.env.COOKIE_SAMESITE as "lax" | "none" | "strict") || "lax";
+  res.cookie(COOKIE, refreshToken, { httpOnly: true, sameSite, secure: sameSite === "none" || process.env.COOKIE_SECURE === "true", path: "/api/auth", expires: expiresAt });
   return { accessToken, user: { id: acc.id, name: acc.name, email: acc.email, accountNumber: acc.accountNumber, balance: acc.balance, role: acc.role } };
 }
 
